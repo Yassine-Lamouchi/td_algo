@@ -1,18 +1,4 @@
 # PSO-function : optimisation de la fonction de Rastrigin (n = 5) par PSO
-#
-# Base : pso_function.py fourni par l'enseignante.
-# Corrections apportees :
-#   1) personal_best_values n'etait jamais mis a jour : le meilleur global restait
-#      celui de l'initialisation. Le meilleur personnel est maintenant mis a jour
-#      avec sa valeur (personal_best_values[i]).
-#   2) global_best_position etait une vue numpy sur personal_best_positions : il
-#      est maintenant copie, pour ne pas changer en cours de route.
-#   3) graine fixee (np.random.seed) pour rendre les resultats reproductibles.
-#
-# Equations PSO (cours) :
-#   v_i <- w * v_i + c1 * r1 * (pbest_i - x_i) + c2 * r2 * (gbest - x_i)
-#   x_i <- x_i + v_i
-#   w decroit lineairement de w_max a w_min au fil des iterations.
 
 import numpy as np
 
