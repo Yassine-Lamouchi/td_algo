@@ -1,24 +1,4 @@
 # TDACO Exercice 2 : Choix des modules (50 heures) par colonie de fourmis
-#
-# Ecole d'informatique : 5 modules, chacun avec un nombre de credits c_i et un volume
-# horaire h_i. Un visiteur recoit une formation gratuite de 50 heures : il doit choisir
-# des modules (non fractionnables) pour maximiser le nombre de credits.
-#
-# 1) Type : optimisation combinatoire, probleme du sac a dos 0/1 (maximisation).
-# 2) Espace de recherche : 2^5 = 32 sous-ensembles de modules (x_i dans {0,1}).
-# 3) Formulation :
-#        max  sum_i c_i * x_i
-#        s.c. sum_i h_i * x_i <= 50,   x_i dans {0, 1}
-#
-# 4) ACO :
-#   a) composantes d'une solution : les modules (chaque module i est une composante)
-#   b) distance entre modules i et j :  d(i,j) = | h_i/c_i - h_j/c_j | + 1
-#      visibilite eta_ij = 1 / d(i,j)
-#      probabilite (1re iteration, fourmi ayant deja le module 1), avec
-#      alpha = beta = z0 = 2 :  p_j = tau_1j^alpha * eta_1j^beta / somme
-#      Contrainte : la fourmi ne peut ajouter j que si la somme des heures reste <= 50.
-#   c) depot : hypothese Q = 20 (valeur de l'exercice 1, non precisee ici) et probleme de
-#      MAXIMISATION : delta_tau = Q * V_k, V_k = credits de la solution de la fourmi.
 
 import random
 
