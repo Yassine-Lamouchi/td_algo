@@ -1,18 +1,4 @@
 # TDACO Exercice 1 : Voyageur de commerce a 4 villes par colonie de fourmis
-#
-# Graphe complet A, B, C, D :
-#   AB=6, AC=5, AD=8, BC=4, BD=4, CD=5
-#
-# Regles (cours, Ant Colony System / application au PTS) :
-#   - visibilite eta_ij = 1 / d_ij
-#   - transition : p_ij = tau_ij^alpha * eta_ij^beta / somme sur les villes non visitees
-#   - evaporation : tau_ij <- (1 - rho) * tau_ij
-#   - depot : chaque fourmi k ajoute delta = q / L_k sur les arcs de son circuit
-#
-# Hypotheses (non precisees dans l'enonce) :
-#   - m = 4 fourmis, une par ville de depart (A, B, C, D)
-#   - rho lu sur la photo : 10^-3, 10^-2, 10^-1
-#   - tirages aleatoires avec graine fixe (seed = 0) pour l'affichage des deux iterations
 
 import random
 from itertools import permutations
