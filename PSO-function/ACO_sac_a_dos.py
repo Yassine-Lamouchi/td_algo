@@ -1,22 +1,4 @@
 # ACO sac a dos : colonie de fourmis pour le probleme du sac a dos 0/1
-#
-# Inspire de ACO_TSP.py (meme organisation des fonctions) :
-#   distance_matrix  -> distance entre objets d(i,j) = |v_i/p_i - v_j/p_j| + 1
-#   calculer_distance_totale -> valeur totale du sac (maximisation)
-#   tour_de_fourmi   -> une fourmi choisit des objets qui tiennent dans le sac
-#   calculer_probabilites -> p_ij ~ tau_ij^alpha * (1/d_ij)^beta
-#   mettre_a_jour_pheromones -> evaporation puis depot proportionnel a la valeur
-#
-# Differences avec le TSP (a noter) :
-#   - un objet n'est pas une ville : une fourmi s'arrete quand plus aucun objet ne tient
-#     dans la capacite restante (pas de retour au depart, pas de "circuit")
-#   - probleme de MAXIMISATION : le depot est proportionnel a la valeur, pas a 1/distance
-#   - les candidats infaisables sont exclus AVANT le tirage. Dans ACO_TSP.py, une arete
-#     "inf" peut donner une probabilite nulle partout et provoquer un NaN : ici ce cas
-#     ne peut pas arriver, car il y a toujours au moins un candidat ou une fin de parcours.
-#
-# Instance : 10 objets (comme les 10 villes de ACO_TSP.py), capacite 80.
-# Verification : programmation dynamique (optimum exact).
 
 import random
 import numpy as np
